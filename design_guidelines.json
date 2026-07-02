@@ -1,0 +1,103 @@
+{
+  "project_name": "SahayakAI",
+  "theme": "light",
+  "archetype": "1 (Organic & Earthy)",
+  "typography": {
+    "fonts": {
+      "headings": "Outfit",
+      "body": "DM Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight leading-tight font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight leading-snug font-semibold",
+      "h3": "text-xl sm:text-2xl leading-snug font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-gray-600",
+      "labels": "text-xs tracking-[0.2em] uppercase text-gray-500 font-bold"
+    }
+  },
+  "color_palette": {
+    "background": {
+      "default": "#F8F9FA",
+      "paper": "#FFFFFF",
+      "muted": "#F1F3F5"
+    },
+    "primary": {
+      "main": "#E76F51",
+      "hover": "#D65A31",
+      "light": "#F4A261",
+      "contrastText": "#FFFFFF"
+    },
+    "secondary": {
+      "main": "#1E3A8A",
+      "hover": "#1E40AF",
+      "light": "#3B82F6",
+      "contrastText": "#FFFFFF"
+    },
+    "accent": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "info": "#3B82F6"
+    },
+    "text": {
+      "primary": "#111827",
+      "secondary": "#4B5563",
+      "disabled": "#9CA3AF"
+    },
+    "border": "#E5E7EB"
+  },
+  "spacing_and_layout": {
+    "spacing_scale": "Generous spacing. Use p-6, p-8, p-12. Containers with borders MUST have p-6 or p-8 internal padding.",
+    "grid_system": "Bento Grid Protocol. Use grid-cols-1 md:grid-cols-3 lg:grid-cols-4 for dashboards. gap-6 for tight data correlation.",
+    "container_max_width": "max-w-7xl mx-auto",
+    "border_radius": {
+      "card": "rounded-2xl",
+      "button": "rounded-xl",
+      "input": "rounded-lg"
+    }
+  },
+  "component_guidelines": {
+    "buttons": "Primary buttons: bg-primary text-white hover:bg-primary-hover shadow-sm transition-transform active:scale-95. Secondary: bg-white text-secondary border border-gray-200 hover:bg-gray-50.",
+    "cards": "White background (#FFFFFF), rounded-2xl, soft ambient shadow (shadow-sm). On hover, apply subtle lift (-translate-y-1) and shadow-md.",
+    "navigation": "Sticky top header with glassmorphism (bg-white/80 backdrop-blur-xl border-b border-gray-200/50). Nav links visible on desktop. Mobile hamburger menu.",
+    "forms": "Use Shadcn components. Labels must be bold. Inputs have subtle borders focus:ring-2 focus:ring-primary/50 focus:border-primary.",
+    "chat_interface": "User messages in Terracotta, AI messages in white cards. Include clickable 'Citation Cards' for government schemes.",
+    "admin_dashboard": "Strict grid hierarchy. High data density, standard table views with action menus.",
+    "icons": "Use 'lucide-react'. Default size 24px, stroke width 1.5."
+  },
+  "motion_interactions": {
+    "hover_states": "All interactive elements must provide visual feedback. Buttons change background, cards lift slightly.",
+    "page_transitions": "Subtle fade-in and slide-up for main content areas.",
+    "accessibility": "Respect prefers-reduced-motion. High contrast focus rings."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.pexels.com/photos/34967359/pexels-photo-34967359.jpeg",
+      "category": "hero",
+      "description": "Indian farmer using smartphone. Hero image for main landing page.",
+      "overlay": "bg-black/40"
+    },
+    {
+      "url": "https://images.pexels.com/photos/14124346/pexels-photo-14124346.jpeg",
+      "category": "about_family",
+      "description": "Joyful family. Use for family/health scheme sections."
+    },
+    {
+      "url": "https://images.pexels.com/photos/30547575/pexels-photo-30547575.jpeg",
+      "category": "abstract_ai_background",
+      "description": "Abstract tech glowing cubes. Use selectively for AI chat or smart features."
+    }
+  ],
+  "testing_guidelines": {
+    "attributes": "All interactive elements MUST include 'data-testid' attribute. Kebab-case, role-based."
+  },
+  "instructions_to_main_agent": [
+    "Strictly adhere to WCAG 2.2 accessibility standards. Use the color palette correctly to ensure high contrast.",
+    "Apply 'Outfit' font for headings and 'DM Sans' for body. Do not use generic fonts like Inter.",
+    "The UI must feel like a modern Fintech app mixed with warm Indian trust colors (Terracotta & Indigo).",
+    "Design mobile-first. Indian users are predominantly mobile-first, ensuring large touch targets and readable text.",
+    "In the Chat Interface, distinguish AI vs User messages clearly and render cited schemes as interactive bento cards."
+  ]
+}
