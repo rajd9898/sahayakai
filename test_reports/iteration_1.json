@@ -1,0 +1,37 @@
+{
+  "summary": "Full E2E test of SahayakAI. Backend: 21/21 pytest passed (auth, profile, schemes, eligibility engine (PM Kisan + Ayushman Bharat confirmed eligible for WB farmer OBC), dashboard, chat with Gemini 3 Flash + citations, chat history, admin RBAC + CRUD). Frontend: signup + 3-step onboarding + dashboard + schemes list/filter/search + scheme detail + save (from card) + AI chat with 4 citation chips + Hindi language switcher (डैशबोर्ड rendered) + admin panel + route protection all verified working.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Chat (Chat.jsx)", "issue": "AI reply is displayed as raw markdown (**bold**, [Link:](url) syntax visible instead of rendered). Should use a markdown renderer (e.g., react-markdown).", "selector": "chat-msg-assistant-*", "priority": "MEDIUM"},
+      {"component": "SchemeDetail page", "issue": "Save button on scheme detail page does not have data-testid=scheme-save-{id}. Only the SchemeCard on list has it. Detail-page save button should carry the same testId for consistency.", "selector": "scheme-save-{id}", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Onboarding", "issues": ["Selects (gender/state/occupation/category) are native HTML <select> instead of shadcn Select component used elsewhere; inconsistent look-and-feel with rest of app."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "(Optional/Polish) Render markdown in Chat AI bubbles (use react-markdown or similar) so bullets/links are formatted.",
+    "(Optional) Add data-testid=scheme-save-{id} to save button on SchemeDetail page for parity with card.",
+    "(Optional) Replace native <select> in Onboarding with shadcn Select for design consistency."
+  ],
+  "critical_code_review_comments": [
+    "server.py chat handler replays user turns to emergentintegrations LlmChat but skips assistant history – works but session context is user-only; acceptable for MVP.",
+    "Eligibility engine treats Sukanya Samriddhi and UP Kanya Sumangala as 'eligible' for any user because rules only contain 'custom: girl_child' (informational only), which auto-appends to matched and never blocks. Results in generic schemes always showing as eligible. Consider excluding 'custom' schemes from eligible list until user confirms.",
+    "server.py uses deprecated FastAPI @app.on_event('startup'/'shutdown') hooks – migrate to lifespan handler.",
+    "CORS allow_origins='*' combined with allow_credentials=True is invalid per spec; browsers will block credentialed requests. Set explicit origins in production."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (21/21)", "frontend": "~95% (all critical flows pass)"},
+  "test_credentials": "Admin: admin@sahayakai.in / Admin@12345 (auto-seeded). Citizen: signup fresh (e.g. ravi.test.<uuid>@sahayak.com / test1234).",
+  "seed_data_creation": "Test created ephemeral citizen users (ravi.test.*@sahayak.com, ravi.ui.*@sahayak.com, senior.*@sahayak.com) and one admin-created 'TEST_Scheme' that was cleaned up in the delete test.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "backend_test.py under /app/backend/tests covers auth/profile/schemes/eligibility/dashboard/chat/admin end-to-end and runs in ~23s (2 workers). LLM chat call included – takes ~15-20s per invocation. Frontend Onboarding uses native HTML <select> so use page.select_option(label=...) rather than shadcn get_by_role('option'). Admin panel uses custom tabs (no role='tab'); locate tab buttons by text. Language switcher is a button that opens a dropdown; click data-testid=nav-lang-switcher then data-testid=lang-option-{hi|en|bn|ta|te|mr}.",
+  "rca of the issue": "No blocking issues found. Minor observations only (markdown rendering in chat, missing save-testid on detail page, native selects in onboarding)."
+}
