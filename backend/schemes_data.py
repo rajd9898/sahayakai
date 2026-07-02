@@ -790,8 +790,12 @@ def evaluate_eligibility(scheme: dict, profile: dict) -> dict:
             missing.append("Must be a person with disability")
             eligible = False
 
-    # 'custom' rules are informational; user checks themselves
+    # 'custom' rules are informational only; do not auto-mark eligible.
     if rules.get("custom") == "girl_child":
         matched.append("For girl child (parent may apply on behalf)")
+        # If no other concrete rule matched the user, don't auto-include.
+        if len(matched) == 1:
+            missing.append("Applicable only if you have a girl child")
+            eligible = False
 
     return {"eligible": eligible, "matched": matched, "missing": missing}

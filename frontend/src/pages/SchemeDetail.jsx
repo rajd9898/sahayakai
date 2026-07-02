@@ -67,6 +67,7 @@ export default function SchemeDetail() {
           {user && (
             <button
               onClick={toggleSave}
+              data-testid={SCHEMES.saveBtn(id)}
               className={`p-3 rounded-xl transition-all ${saved ? "bg-terracotta text-white" : "bg-gray-50 text-gray-500 hover:bg-gray-100"}`}
             >
               <Bookmark className="w-5 h-5" fill={saved ? "currentColor" : "none"} />

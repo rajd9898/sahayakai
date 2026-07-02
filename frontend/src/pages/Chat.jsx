@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import ReactMarkdown from "react-markdown";
 import { api } from "@/lib/api";
 import { useLang } from "@/context/LangContext";
 import { t } from "@/lib/i18n";
@@ -93,8 +94,23 @@ export default function Chat() {
                   <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <div className="max-w-[85%] flex-1">
-                  <div className="bg-gray-50 rounded-2xl rounded-tl-md px-4 py-3">
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap text-gray-800">{m.content}</p>
+                  <div className="bg-gray-50 rounded-2xl rounded-tl-md px-4 py-3 text-sm text-gray-800 leading-relaxed">
+                    <ReactMarkdown
+                      components={{
+                        p: ({ node, ...props }) => <p className="mb-2 last:mb-0" {...props} />,
+                        ul: ({ node, ...props }) => <ul className="list-disc pl-5 mb-2 space-y-1" {...props} />,
+                        ol: ({ node, ...props }) => <ol className="list-decimal pl-5 mb-2 space-y-1" {...props} />,
+                        li: ({ node, ...props }) => <li className="leading-relaxed" {...props} />,
+                        strong: ({ node, ...props }) => <strong className="font-semibold text-gray-900" {...props} />,
+                        h1: ({ node, ...props }) => <h3 className="font-semibold text-gray-900 mt-2 mb-1" {...props} />,
+                        h2: ({ node, ...props }) => <h3 className="font-semibold text-gray-900 mt-2 mb-1" {...props} />,
+                        h3: ({ node, ...props }) => <h3 className="font-semibold text-gray-900 mt-2 mb-1" {...props} />,
+                        a: ({ node, ...props }) => <a {...props} target="_blank" rel="noreferrer" className="text-terracotta font-medium underline underline-offset-2" />,
+                        code: ({ node, ...props }) => <code className="bg-white border border-gray-200 rounded px-1 py-0.5 text-xs" {...props} />,
+                      }}
+                    >
+                      {m.content}
+                    </ReactMarkdown>
                   </div>
                   {m.citations && m.citations.length > 0 && (
                     <div className="mt-2">
